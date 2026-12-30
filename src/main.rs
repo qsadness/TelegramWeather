@@ -9,10 +9,12 @@ use std::io::Write;
 use std::fs::{exists, OpenOptions};
 
 #[derive(BotCommands, Clone)]
-#[command(rename_rule = "lowercase")]
+#[command(rename_rule = "lowercase", description = "These commands are supported:")]
 enum Command {
+    #[command(description = "Start bot")]
     Start,
-    GetWeather,
+    #[command(description = "Get a forecast")]
+    GetForecast,
 }
 #[tokio::main]
 async fn main() {
@@ -24,7 +26,8 @@ async fn main() {
     }
     dotenvy::dotenv().ok();
     let bot = Bot::from_env();
-
+    println!("Great! Token added.");
+    bot.set_my_commands(Command::bot_commands()).await.expect("Cannot set commands");
     let handler = Update::filter_message()
         .branch(
             dptree::entry()
@@ -45,7 +48,7 @@ async fn answer(bot: Bot, msg: Message, cmd: Command) -> ResponseResult<()> {
         Command::Start => {
             bot.send_message(msg.chat.id, "To begin, please share your location").await?;
         }
-        Command::GetWeather => {
+        Command::GetForecast => {
             dotenvy::dotenv().ok();
             if !env::var("LATITUDE").is_ok() || !env::var("LONGITUDE").is_ok() {
                 let Some(_location) = msg.location() else {
