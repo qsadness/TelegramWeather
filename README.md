@@ -9,10 +9,10 @@ A simple Telegram bot that sends weather updates based on the location you share
 
 ## Setup and Run
 1. Create a new bot via [@BotFather](https://t.me) in Telegram and copy its token.
-2. Clone this repository or download the archive from **Releases**, then install the project dependencies.
+2. Clone this repository or download the archive from **Releases**.
 3. Run the bot:
    ```bash
-   Windows: .\TelegramWeather
+   Windows: .\TelegramWeather.exe
    Linux/MacOs: ./TelegramWeather
    ```
 4. If the token is not set in `.env`, the program will ask you to enter it on startup. You can also add it to `.env` ahead of time:
