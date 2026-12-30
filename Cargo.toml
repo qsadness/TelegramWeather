@@ -1,0 +1,10 @@
+[package]
+name = "TelegramWeather"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+teloxide = { version = "0.17.0", features = ["macros"]}
+dotenvy = "0.15.7"
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros"] }
+open-meteo-rs = "0.4.0"
