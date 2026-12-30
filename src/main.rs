@@ -23,10 +23,10 @@ async fn main() {
         let mut token: String = String::new();
         io::stdin().read_line(&mut token).unwrap();
         fs::write(".env", format!("TELOXIDE_TOKEN={}", token)).unwrap();
+        println!("Great! Token added.");
     }
     dotenvy::dotenv().ok();
     let bot = Bot::from_env();
-    println!("Great! Token added.");
     bot.set_my_commands(Command::bot_commands()).await.expect("Cannot set commands");
     let handler = Update::filter_message()
         .branch(
